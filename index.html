@@ -3,210 +3,437 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Catálogo Digital - Ferretería Yusef</title>
+  <title>Ferretería Punto Amarillo | Ciudad Ojeda</title>
   <style>
     :root {
-      --bg: #121212;
-      --card: #1e1e1e;
+      --bg: #111214;
+      --surface: #1b1d21;
+      --surface-2: #24272c;
       --accent: #facc15;
-      --text: #f3f4f6;
-      --muted: #9ca3af;
+      --accent-dark: #eab308;
+      --azul: #1d4ed8;
+      --text: #f9fafb;
+      --muted: #a1a1aa;
+      --border: #2e323a;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
     body {
       background: var(--bg);
       color: var(--text);
-      font-family: Arial, sans-serif;
-      padding-bottom: 40px;
+      font-family: "Segoe UI", Arial, sans-serif;
+      line-height: 1.5;
+      padding-bottom: 56px;
     }
-    header {
-      background: #000000;
-      padding: 20px 16px;
+
+    .hero {
+      background: linear-gradient(180deg, #181a1f 0%, #111214 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 36px 20px 32px;
       text-align: center;
-      border-bottom: 2px solid var(--accent);
     }
-    header h1 {
+
+    .hero-inner {
+      max-width: 760px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .logo-box {
+      width: 124px;
+      height: 124px;
+      border-radius: 999px;
+      padding: 6px;
+      background: var(--accent);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .logo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 999px;
+      background: #ffffff;
+    }
+
+    .badge-ubicacion {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
       color: var(--accent);
-      font-size: 1.5rem;
-      margin-bottom: 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 7px 16px;
+      border-radius: 999px;
     }
-    .redes {
+
+    .hero h1 {
+      font-size: 1.85rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .hero p.subtitulo {
+      color: var(--muted);
+      max-width: 540px;
+      font-size: 0.98rem;
+    }
+
+    .acciones-centro {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      margin-top: 6px;
+    }
+
+    .btn-cotizar {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      background: #22c55e;
+      color: #07130b;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.98rem;
+      padding: 13px 22px;
+      border-radius: 999px;
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+
+    .btn-cotizar:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.05);
+    }
+
+    .btn-red {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.92rem;
+      padding: 12px 18px;
+      border-radius: 999px;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-red:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+    }
+
+    .svg-icon {
+      width: 19px;
+      height: 19px;
+      flex-shrink: 0;
+    }
+
+    .contenedor {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 28px 18px 0;
+    }
+
+    .seccion-header {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .seccion-header h2 {
+      font-size: 1.35rem;
+      font-weight: 700;
+    }
+
+    .seccion-header p {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-top: 4px;
+    }
+
+    .galeria-tabs {
       display: flex;
       justify-content: center;
       gap: 10px;
       flex-wrap: wrap;
-      margin-top: 8px;
+      margin-bottom: 16px;
     }
-    .red-btn {
-      text-decoration: none;
-      font-size: 0.9rem;
-      font-weight: bold;
-      padding: 8px 14px;
-      border-radius: 6px;
-      background: #262626;
+
+    .tab-btn {
+      background: var(--surface);
       color: var(--text);
-      border: 1px solid #3f3f46;
+      border: 1px solid var(--border);
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
     }
-    .red-btn.wa {
-      background: #16a34a;
-      color: #ffffff;
-      border-color: #16a34a;
+
+    .tab-btn.activa {
+      background: var(--accent);
+      color: #111214;
+      border-color: var(--accent);
     }
-    .controles {
-      max-width: 900px;
-      margin: 16px auto;
-      padding: 0 16px;
+
+    .galeria-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
     }
+
+    .foto-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .foto-card img {
+      width: 100%;
+      height: 215px;
+      object-fit: cover;
+      display: block;
+      cursor: pointer;
+    }
+
+    .foto-pie {
+      padding: 14px 16px;
+    }
+
+    .foto-tipo {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--accent);
+      letter-spacing: 0.04em;
+    }
+
+    .foto-titulo {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    .foto-desc {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .controles-catalogo {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+
     #buscador {
       width: 100%;
-      padding: 12px 14px;
-      border-radius: 8px;
-      border: 1px solid #3f3f46;
-      background: var(--card);
+      padding: 13px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
       color: var(--text);
-      font-size: 1rem;
-      margin-bottom: 12px;
+      font-size: 0.96rem;
+      outline: none;
+      margin-bottom: 14px;
     }
+
+    #buscador:focus {
+      border-color: var(--accent);
+    }
+
     .categorias {
       display: flex;
       gap: 8px;
       flex-wrap: wrap;
+      justify-content: center;
     }
+
     .cat-btn {
-      background: var(--card);
+      background: var(--surface-2);
       color: var(--text);
-      border: 1px solid #3f3f46;
-      padding: 8px 12px;
-      border-radius: 6px;
+      border: 1px solid var(--border);
+      padding: 8px 16px;
+      border-radius: 999px;
       cursor: pointer;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: all 0.15s ease;
     }
+
     .cat-btn.activa {
       background: var(--accent);
-      color: #000000;
-      font-weight: bold;
+      color: #111214;
       border-color: var(--accent);
     }
-    .grid {
-      max-width: 900px;
-      margin: 16px auto;
-      padding: 0 16px;
+
+    .grid-productos {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-      gap: 14px;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 16px;
     }
-    .producto {
-      background: var(--card);
-      border: 1px solid #2d2d2d;
-      border-radius: 10px;
-      padding: 16px;
+
+    .producto-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 18px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 12px;
+      gap: 14px;
     }
-    .cat-tag {
-      font-size: 0.78rem;
+
+    .producto-cat {
+      display: inline-block;
+      background: rgba(250, 204, 21, 0.14);
       color: var(--accent);
-      text-transform: uppercase;
-      font-weight: bold;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .producto-nombre {
+      font-size: 1.05rem;
+      font-weight: 700;
       margin-bottom: 4px;
     }
-    .nombre {
-      font-size: 1.05rem;
-      font-weight: bold;
-      margin-bottom: 6px;
-    }
-    .precio {
-      font-size: 1rem;
+
+    .producto-precio {
       color: var(--muted);
+      font-size: 0.92rem;
     }
-    .btn-pedir {
-      display: block;
-      text-align: center;
+
+    .btn-producto {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
       text-decoration: none;
       background: var(--accent);
-      color: #000000;
-      font-weight: bold;
-      padding: 10px;
-      border-radius: 6px;
-      font-size: 0.92rem;
+      color: #111214;
+      font-weight: 800;
+      font-size: 0.9rem;
+      padding: 11px 16px;
+      border-radius: 999px;
+    }
+
+    .ubicacion-card {
+      margin-top: 28px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 24px 20px;
+      text-align: center;
+    }
+
+    .ubicacion-card h3 {
+      font-size: 1.2rem;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .ubicacion-card p {
+      color: var(--text);
+      max-width: 620px;
+      margin: 0 auto 14px;
+      font-size: 0.96rem;
+    }
+
+    .btn-mapa {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.88);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 999;
+    }
+
+    .lightbox.abierto {
+      display: flex;
+    }
+
+    .lightbox-contenido {
+      max-width: 760px;
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      overflow: hidden;
+      text-align: center;
+    }
+
+    .lightbox-contenido img {
+      width: 100%;
+      max-height: 70vh;
+      object-fit: contain;
+      background: #090a0c;
+      display: block;
+    }
+
+    .lightbox-pie {
+      padding: 14px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn-cerrar {
+      background: var(--accent);
+      color: #111214;
+      border: none;
+      border-radius: 999px;
+      padding: 8px 16px;
+      font-weight: 700;
+      cursor: pointer;
     }
   </style>
 </head>
 <body>
-  <header>
-    <h1>Ferretería Yusef</h1>
-    <div class="redes">
-      <a class="red-btn wa" href="https://wa.me/584146824141?text=Hola%2C%20quiero%20consultar%20disponibilidad%20y%20precios" target="_blank" rel="noopener">WhatsApp</a>
-      <a class="red-btn" href="https://www.instagram.com/ferreteria.yusef?cnvx=MXJjaTVtampiODd0bg==" target="_blank" rel="noopener">Instagram</a>
-      <a class="red-btn" href="https://www.tiktok.com/@ferreteria.yusef?_r=1&_t=ZS-9CHiaPC1CU9" target="_blank" rel="noopener">TikTok</a>
-    </div>
-  </header>
+  <header class="hero">
+    <div class
 
-  <div class="controles">
-    <input type="text" id="buscador" placeholder="Buscar producto...">
-    <div class="categorias" id="categorias"></div>
-  </div>
-
-  <div class="grid" id="catalogo"></div>
-
-  <script>
-    const WHATSAPP_NUMERO = "584146824141";
-
-    const productos = [
-      { nombre: "Cemento gris (Saco)", categoria: "Construcción", precio: "Consultar" },
-      { nombre: "Cabilla 3/8", categoria: "Construcción", precio: "Consultar" },
-      { nombre: "Pintura caucho galón", categoria: "Pinturas", precio: "Consultar" },
-      { nombre: "Brocha 3 pulgadas", categoria: "Pinturas", precio: "Consultar" },
-      { nombre: "Alicate de presión", categoria: "Herramientas", precio: "Consultar" },
-      { nombre: "Disco de corte 4 1/2", categoria: "Herramientas", precio: "Consultar" }
-    ];
-
-    let categoriaActual = "Todos";
-    const categoriasLista = ["Todos", ...new Set(productos.map(p => p.categoria))];
-
-    const contCat = document.getElementById("categorias");
-    const contProd = document.getElementById("catalogo");
-    const buscador = document.getElementById("buscador");
-
-    function renderCategorias() {
-      contCat.innerHTML = "";
-      categoriasLista.forEach(cat => {
-        const btn = document.createElement("button");
-        btn.className = "cat-btn" + (cat === categoriaActual ? " activa" : "");
-        btn.textContent = cat;
-        btn.onclick = () => {
-          categoriaActual = cat;
-          renderCategorias();
-          renderProductos();
-        };
-        contCat.appendChild(btn);
-      });
-    }
-
-    function renderProductos() {
-      const texto = buscador.value.trim().toLowerCase();
-      const filtrados = productos.filter(p => {
-        const coincideCat = categoriaActual === "Todos" || p.categoria === categoriaActual;
-        const coincideTexto = p.nombre.toLowerCase().includes(texto) || p.categoria.toLowerCase().includes(texto);
-        return coincideCat && coincideTexto;
-      });
-
-      contProd.innerHTML = "";
-      if (filtrados.length === 0) {
-        contProd.innerHTML = "<p>No se encontraron productos.</p>";
-        return;
-      }
-
-      filtrados.forEach(p => {
-        const mensaje = encodeURIComponent(`Hola, quiero consultar por: ${p.nombre}`);
-        const card = document.createElement("div");
-        card.className = "producto";
-        card.innerHTML = `
-          <div>
-            <div class="cat-tag">${p.categoria}</div>
-            <div class="nombre">${p.nombre}</div>
-            <div class="precio">${p.precio}</div>
-          </div>
-          <a
