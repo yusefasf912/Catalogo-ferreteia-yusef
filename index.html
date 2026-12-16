@@ -3,124 +3,210 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Catálogo Digital</title>
+  <title>Catálogo Digital - Ferretería Yusef</title>
   <style>
     :root {
       --bg: #121212;
       --card: #1e1e1e;
-      --accent: #facc15; /* Amarillo vibrante */
+      --accent: #facc15;
       --text: #f3f4f6;
       --muted: #9ca3af;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
-    body { background: var(--bg); color: var(--text); padding-bottom: 40px; }
-    header { background: #000; padding: 20px; text-align: center; border-bottom: 3px solid var(--accent); position: sticky; top: 0; z-index: 10; }
-    header h1 { font-size: 1.5rem; color: var(--accent); letter-spacing: 0.5px; }
-    .controls { max-width: 1100px; margin: 20px auto; padding: 0 15px; display: flex; gap: 10px; flex-wrap: wrap; }
-    input, select { background: var(--card); border: 1px solid #333; color: var(--text); padding: 12px; border-radius: 8px; font-size: 1rem; flex: 1; min-width: 200px; }
-    input:focus, select:focus { outline: none; border-color: var(--accent); }
-    .grid { max-width: 1100px; margin: 0 auto; padding: 0 15px; display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px; }
-    .card { background: var(--card); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; border: 1px solid #2a2a2a; transition: transform 0.2s; }
-    .card:hover { transform: translateY(-4px); border-color: var(--accent); }
-    .card img { width: 100%; height: 200px; object-fit: cover; background: #2a2a2a; }
-    .card-body { padding: 15px; flex: 1; display: flex; flex-direction: column; }
-    .badge { font-size: 0.75rem; background: #2a2a2a; color: var(--accent); padding: 4px 8px; border-radius: 4px; align-self: flex-start; margin-bottom: 8px; text-transform: uppercase; font-weight: bold; }
-    .card h3 { font-size: 1.1rem; margin-bottom: 6px; }
-    .card p { font-size: 0.85rem; color: var(--muted); margin-bottom: 12px; flex: 1; }
-    .price { font-size: 1.3rem; font-weight: bold; color: var(--accent); margin-bottom: 12px; }
-    .btn { display: block; text-align: center; background: #25D366; color: #000; font-weight: bold; text-decoration: none; padding: 10px; border-radius: 8px; transition: opacity 0.2s; }
-    .btn:hover { opacity: 0.9; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: Arial, sans-serif;
+      padding-bottom: 40px;
+    }
+    header {
+      background: #000000;
+      padding: 20px 16px;
+      text-align: center;
+      border-bottom: 2px solid var(--accent);
+    }
+    header h1 {
+      color: var(--accent);
+      font-size: 1.5rem;
+      margin-bottom: 10px;
+    }
+    .redes {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+    .red-btn {
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: bold;
+      padding: 8px 14px;
+      border-radius: 6px;
+      background: #262626;
+      color: var(--text);
+      border: 1px solid #3f3f46;
+    }
+    .red-btn.wa {
+      background: #16a34a;
+      color: #ffffff;
+      border-color: #16a34a;
+    }
+    .controles {
+      max-width: 900px;
+      margin: 16px auto;
+      padding: 0 16px;
+    }
+    #buscador {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 8px;
+      border: 1px solid #3f3f46;
+      background: var(--card);
+      color: var(--text);
+      font-size: 1rem;
+      margin-bottom: 12px;
+    }
+    .categorias {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .cat-btn {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid #3f3f46;
+      padding: 8px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+    .cat-btn.activa {
+      background: var(--accent);
+      color: #000000;
+      font-weight: bold;
+      border-color: var(--accent);
+    }
+    .grid {
+      max-width: 900px;
+      margin: 16px auto;
+      padding: 0 16px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 14px;
+    }
+    .producto {
+      background: var(--card);
+      border: 1px solid #2d2d2d;
+      border-radius: 10px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .cat-tag {
+      font-size: 0.78rem;
+      color: var(--accent);
+      text-transform: uppercase;
+      font-weight: bold;
+      margin-bottom: 4px;
+    }
+    .nombre {
+      font-size: 1.05rem;
+      font-weight: bold;
+      margin-bottom: 6px;
+    }
+    .precio {
+      font-size: 1rem;
+      color: var(--muted);
+    }
+    .btn-pedir {
+      display: block;
+      text-align: center;
+      text-decoration: none;
+      background: var(--accent);
+      color: #000000;
+      font-weight: bold;
+      padding: 10px;
+      border-radius: 6px;
+      font-size: 0.92rem;
+    }
   </style>
 </head>
 <body>
-
   <header>
-    <h1 id="store-name">MI CATÁLOGO</h1>
+    <h1>Ferretería Yusef</h1>
+    <div class="redes">
+      <a class="red-btn wa" href="https://wa.me/584146824141?text=Hola%2C%20quiero%20consultar%20disponibilidad%20y%20precios" target="_blank" rel="noopener">WhatsApp</a>
+      <a class="red-btn" href="https://www.instagram.com/ferreteria.yusef?cnvx=MXJjaTVtampiODd0bg==" target="_blank" rel="noopener">Instagram</a>
+      <a class="red-btn" href="https://www.tiktok.com/@ferreteria.yusef?_r=1&_t=ZS-9CHiaPC1CU9" target="_blank" rel="noopener">TikTok</a>
+    </div>
   </header>
 
-  <div class="controls">
-    <input type="text" id="search" placeholder="Buscar producto...">
-    <select id="category-filter">
-      <option value="all">Todas las categorías</option>
-    </select>
+  <div class="controles">
+    <input type="text" id="buscador" placeholder="Buscar producto...">
+    <div class="categorias" id="categorias"></div>
   </div>
 
-  <div class="grid" id="catalog"></div>
+  <div class="grid" id="catalogo"></div>
 
   <script>
-    // ==========================================
-    // 1. CONFIGURACIÓN (Edita tus datos aquí)
-    // ==========================================
-    const CONFIG = {
-      nombreTienda: "CATÁLOGO DE PRODUCTOS",
-      whatsapp: "584120000000", // Código de país + número sin '+' ni espacios
-      moneda: "$"
-    };
+    const WHATSAPP_NUMERO = "584146824141";
 
-    // ==========================================
-    // 2. PRODUCTOS (Agrega o edita aquí)
-    // ==========================================
-    const PRODUCTOS = [
-      {
-        nombre: "Producto de Ejemplo 1",
-        categoria: "Categoría A",
-        precio: "15.00",
-        descripcion: "Breve descripción del producto, medidas o presentación.",
-        imagen: "https://via.placeholder.com/400x300/222222/facc15?text=Producto+1"
-      },
-      {
-        nombre: "Producto de Ejemplo 2",
-        categoria: "Categoría B",
-        precio: "28.50",
-        descripcion: "Otra descripción corta para el cliente.",
-        imagen: "https://via.placeholder.com/400x300/222222/facc15?text=Producto+2"
-      }
+    const productos = [
+      { nombre: "Cemento gris (Saco)", categoria: "Construcción", precio: "Consultar" },
+      { nombre: "Cabilla 3/8", categoria: "Construcción", precio: "Consultar" },
+      { nombre: "Pintura caucho galón", categoria: "Pinturas", precio: "Consultar" },
+      { nombre: "Brocha 3 pulgadas", categoria: "Pinturas", precio: "Consultar" },
+      { nombre: "Alicate de presión", categoria: "Herramientas", precio: "Consultar" },
+      { nombre: "Disco de corte 4 1/2", categoria: "Herramientas", precio: "Consultar" }
     ];
 
-    // ==========================================
-    // LÓGICA DEL CATÁLOGO (No necesitas tocar esto)
-    // ==========================================
-    document.getElementById('store-name').textContent = CONFIG.nombreTienda;
-    const catalogEl = document.getElementById('catalog');
-    const searchEl = document.getElementById('search');
-    const categoryEl = document.getElementById('category-filter');
+    let categoriaActual = "Todos";
+    const categoriasLista = ["Todos", ...new Set(productos.map(p => p.categoria))];
 
-    const categories = [...new Set(PRODUCTOS.map(p => p.categoria))];
-    categories.forEach(cat => {
-      const opt = document.createElement('option');
-      opt.value = cat;
-      opt.textContent = cat;
-      categoryEl.appendChild(opt);
-    });
+    const contCat = document.getElementById("categorias");
+    const contProd = document.getElementById("catalogo");
+    const buscador = document.getElementById("buscador");
 
-    function render() {
-      const q = searchEl.value.toLowerCase();
-      const cat = categoryEl.value;
-      catalogEl.innerHTML = '';
-
-      PRODUCTOS.filter(p => 
-        (cat === 'all' || p.categoria === cat) &&
-        (p.nombre.toLowerCase().includes(q) || p.descripcion.toLowerCase().includes(q))
-      ).forEach(p => {
-        const msg = encodeURIComponent(`Hola, me interesa: *${p.nombre}* (${CONFIG.moneda}${p.precio})`);
-        catalogEl.innerHTML += `
-          <div class="card">
-            <img src="${p.imagen}" alt="${p.nombre}" loading="lazy">
-            <div class="card-body">
-              <span class="badge">${p.categoria}</span>
-              <h3>${p.nombre}</h3>
-              <p>${p.descripcion}</p>
-              <div class="price">${CONFIG.moneda}${p.precio}</div>
-              <a class="btn" href="https://wa.me/${CONFIG.whatsapp}?text=${msg}" target="_blank">Pedir por WhatsApp</a>
-            </div>
-          </div>
-        `;
+    function renderCategorias() {
+      contCat.innerHTML = "";
+      categoriasLista.forEach(cat => {
+        const btn = document.createElement("button");
+        btn.className = "cat-btn" + (cat === categoriaActual ? " activa" : "");
+        btn.textContent = cat;
+        btn.onclick = () => {
+          categoriaActual = cat;
+          renderCategorias();
+          renderProductos();
+        };
+        contCat.appendChild(btn);
       });
     }
 
-    searchEl.addEventListener('input', render);
-    categoryEl.addEventListener('change', render);
-    render();
-  </script>
-</body>
-</html>
+    function renderProductos() {
+      const texto = buscador.value.trim().toLowerCase();
+      const filtrados = productos.filter(p => {
+        const coincideCat = categoriaActual === "Todos" || p.categoria === categoriaActual;
+        const coincideTexto = p.nombre.toLowerCase().includes(texto) || p.categoria.toLowerCase().includes(texto);
+        return coincideCat && coincideTexto;
+      });
+
+      contProd.innerHTML = "";
+      if (filtrados.length === 0) {
+        contProd.innerHTML = "<p>No se encontraron productos.</p>";
+        return;
+      }
+
+      filtrados.forEach(p => {
+        const mensaje = encodeURIComponent(`Hola, quiero consultar por: ${p.nombre}`);
+        const card = document.createElement("div");
+        card.className = "producto";
+        card.innerHTML = `
+          <div>
+            <div class="cat-tag">${p.categoria}</div>
+            <div class="nombre">${p.nombre}</div>
+            <div class="precio">${p.precio}</div>
+          </div>
+          <a
