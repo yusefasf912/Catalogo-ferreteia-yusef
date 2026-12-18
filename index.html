@@ -8,20 +8,15 @@
     :root {
       --bg: #111214;
       --surface: #1b1d21;
-      --surface-2: #24272c;
+      --surface-2: #252930;
       --accent: #facc15;
-      --accent-dark: #eab308;
       --azul: #1d4ed8;
       --text: #f9fafb;
-      --muted: #a1a1aa;
-      --border: #2e323a;
+      --muted: #b4bac5;
+      --border: #323741;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       background: var(--bg);
@@ -31,15 +26,24 @@
       padding-bottom: 56px;
     }
 
+    #errorBanner {
+      display: none;
+      background: #7f1d1d;
+      color: #fef2f2;
+      padding: 12px 16px;
+      text-align: center;
+      font-size: 0.9rem;
+    }
+
     .hero {
-      background: linear-gradient(180deg, #181a1f 0%, #111214 100%);
+      background: radial-gradient(circle at top, #1e2536 0%, #111214 68%);
       border-bottom: 1px solid var(--border);
       padding: 36px 20px 32px;
       text-align: center;
     }
 
     .hero-inner {
-      max-width: 760px;
+      max-width: 780px;
       margin: 0 auto;
       display: flex;
       flex-direction: column;
@@ -48,16 +52,13 @@
     }
 
     .logo-box {
-      width: 124px;
-      height: 124px;
+      width: 128px;
+      height: 128px;
       border-radius: 999px;
-      padding: 6px;
+      padding: 5px;
       background: var(--accent);
       box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
       overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
     }
 
     .logo-box img {
@@ -66,38 +67,26 @@
       object-fit: cover;
       border-radius: 999px;
       background: #ffffff;
+      display: block;
     }
 
     .badge-ubicacion {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
       background: var(--surface-2);
       border: 1px solid var(--border);
       color: var(--accent);
-      font-size: 0.85rem;
-      font-weight: 600;
-      padding: 7px 16px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      padding: 8px 16px;
       border-radius: 999px;
     }
 
-    .hero h1 {
-      font-size: 1.85rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-    }
-
-    .hero p.subtitulo {
-      color: var(--muted);
-      max-width: 540px;
-      font-size: 0.98rem;
-    }
+    .hero h1 { font-size: 1.9rem; font-weight: 800; }
+    .subtitulo { color: var(--muted); max-width: 560px; font-size: 0.98rem; }
 
     .acciones-centro {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      align-items: center;
       gap: 12px;
       margin-top: 6px;
     }
@@ -113,12 +102,6 @@
       font-size: 0.98rem;
       padding: 13px 22px;
       border-radius: 999px;
-      transition: transform 0.15s ease, filter 0.15s ease;
-    }
-
-    .btn-cotizar:hover {
-      transform: translateY(-2px);
-      filter: brightness(1.05);
     }
 
     .btn-red {
@@ -129,79 +112,53 @@
       color: var(--text);
       border: 1px solid var(--border);
       text-decoration: none;
-      font-weight: 600;
+      font-weight: 700;
       font-size: 0.92rem;
       padding: 12px 18px;
       border-radius: 999px;
-      transition: transform 0.15s ease, border-color 0.15s ease;
     }
 
-    .btn-red:hover {
-      transform: translateY(-2px);
-      border-color: var(--accent);
-    }
+    .svg-icon { width: 19px; height: 19px; flex-shrink: 0; }
 
-    .svg-icon {
-      width: 19px;
-      height: 19px;
-      flex-shrink: 0;
-    }
+    .contenedor { max-width: 980px; margin: 0 auto; padding: 28px 18px 0; }
+    .seccion-header { text-align: center; margin-bottom: 18px; }
+    .seccion-header h2 { font-size: 1.35rem; font-weight: 800; }
+    .seccion-header p { color: var(--muted); font-size: 0.92rem; margin-top: 4px; }
 
-    .contenedor {
-      max-width: 980px;
-      margin: 0 auto;
-      padding: 28px 18px 0;
-    }
-
-    .seccion-header {
-      text-align: center;
-      margin-bottom: 18px;
-    }
-
-    .seccion-header h2 {
-      font-size: 1.35rem;
-      font-weight: 700;
-    }
-
-    .seccion-header p {
-      color: var(--muted);
-      font-size: 0.92rem;
-      margin-top: 4px;
-    }
-
-    .galeria-tabs {
+    .galeria-tabs, .categorias {
       display: flex;
       justify-content: center;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
-      margin-bottom: 16px;
     }
 
-    .tab-btn {
+    .galeria-tabs { margin-bottom: 16px; }
+
+    .tab-btn, .cat-btn {
       background: var(--surface);
       color: var(--text);
       border: 1px solid var(--border);
-      padding: 9px 18px;
+      padding: 9px 16px;
       border-radius: 999px;
       font-size: 0.9rem;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.15s ease;
     }
 
-    .tab-btn.activa {
+    .tab-btn.activa, .cat-btn.activa {
       background: var(--accent);
       color: #111214;
       border-color: var(--accent);
+      font-weight: 800;
     }
 
-    .galeria-grid {
+    .galeria-grid, .grid-productos {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
       gap: 16px;
     }
 
-    .foto-card {
+    .foto-card, .producto-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 22px;
@@ -212,35 +169,16 @@
 
     .foto-card img {
       width: 100%;
-      height: 215px;
+      height: 210px;
       object-fit: cover;
-      display: block;
+      background: var(--surface-2);
       cursor: pointer;
     }
 
-    .foto-pie {
-      padding: 14px 16px;
-    }
-
-    .foto-tipo {
-      font-size: 0.75rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      color: var(--accent);
-      letter-spacing: 0.04em;
-    }
-
-    .foto-titulo {
-      font-size: 1rem;
-      font-weight: 700;
-      margin-top: 2px;
-    }
-
-    .foto-desc {
-      font-size: 0.88rem;
-      color: var(--muted);
-      margin-top: 4px;
-    }
+    .foto-pie { padding: 15px 16px; }
+    .foto-tipo { font-size: 0.76rem; font-weight: 800; text-transform: uppercase; color: var(--accent); }
+    .foto-titulo { font-size: 1rem; font-weight: 700; margin-top: 2px; }
+    .foto-desc { font-size: 0.88rem; color: var(--muted); margin-top: 4px; }
 
     .controles-catalogo {
       background: var(--surface);
@@ -258,59 +196,13 @@
       background: var(--surface-2);
       color: var(--text);
       font-size: 0.96rem;
-      outline: none;
       margin-bottom: 14px;
     }
 
-    #buscador:focus {
-      border-color: var(--accent);
-    }
-
-    .categorias {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      justify-content: center;
-    }
-
-    .cat-btn {
-      background: var(--surface-2);
-      color: var(--text);
-      border: 1px solid var(--border);
-      padding: 8px 16px;
-      border-radius: 999px;
-      cursor: pointer;
-      font-size: 0.88rem;
-      font-weight: 600;
-      transition: all 0.15s ease;
-    }
-
-    .cat-btn.activa {
-      background: var(--accent);
-      color: #111214;
-      border-color: var(--accent);
-    }
-
-    .grid-productos {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-      gap: 16px;
-    }
-
-    .producto-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 18px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 14px;
-    }
-
+    .producto-card { padding: 18px; justify-content: space-between; gap: 14px; }
     .producto-cat {
       display: inline-block;
-      background: rgba(250, 204, 21, 0.14);
+      background: rgba(250, 204, 21, 0.16);
       color: var(--accent);
       font-size: 0.76rem;
       font-weight: 700;
@@ -318,28 +210,17 @@
       border-radius: 999px;
       margin-bottom: 8px;
     }
-
-    .producto-nombre {
-      font-size: 1.05rem;
-      font-weight: 700;
-      margin-bottom: 4px;
-    }
-
-    .producto-precio {
-      color: var(--muted);
-      font-size: 0.92rem;
-    }
+    .producto-nombre { font-size: 1.05rem; font-weight: 700; }
+    .producto-precio { color: var(--muted); font-size: 0.92rem; margin-top: 4px; }
 
     .btn-producto {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
+      display: block;
+      text-align: center;
       text-decoration: none;
       background: var(--accent);
       color: #111214;
       font-weight: 800;
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       padding: 11px 16px;
       border-radius: 999px;
     }
@@ -352,32 +233,18 @@
       padding: 24px 20px;
       text-align: center;
     }
-
-    .ubicacion-card h3 {
-      font-size: 1.2rem;
-      color: var(--accent);
-      margin-bottom: 8px;
-    }
-
-    .ubicacion-card p {
-      color: var(--text);
-      max-width: 620px;
-      margin: 0 auto 14px;
-      font-size: 0.96rem;
-    }
+    .ubicacion-card h3 { color: var(--accent); font-size: 1.2rem; margin-bottom: 8px; }
+    .ubicacion-card p { max-width: 620px; margin: 0 auto 14px; }
 
     .btn-mapa {
       display: inline-flex;
-      align-items: center;
-      gap: 8px;
       text-decoration: none;
-      background: var(--surface-2);
-      color: var(--text);
-      border: 1px solid var(--border);
-      padding: 10px 18px;
+      background: var(--azul);
+      color: #ffffff;
+      padding: 11px 20px;
       border-radius: 999px;
-      font-weight: 600;
-      font-size: 0.9rem;
+      font-weight: 700;
+      font-size: 0.92rem;
     }
 
     .lightbox {
@@ -390,11 +257,7 @@
       padding: 20px;
       z-index: 999;
     }
-
-    .lightbox.abierto {
-      display: flex;
-    }
-
+    .lightbox.abierto { display: flex; }
     .lightbox-contenido {
       max-width: 760px;
       width: 100%;
@@ -402,38 +265,257 @@
       border: 1px solid var(--border);
       border-radius: 24px;
       overflow: hidden;
-      text-align: center;
     }
-
-    .lightbox-contenido img {
-      width: 100%;
-      max-height: 70vh;
-      object-fit: contain;
-      background: #090a0c;
-      display: block;
-    }
-
-    .lightbox-pie {
-      padding: 14px 18px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .btn-cerrar {
-      background: var(--accent);
-      color: #111214;
-      border: none;
-      border-radius: 999px;
-      padding: 8px 16px;
-      font-weight: 700;
-      cursor: pointer;
-    }
+    .lightbox-contenido img { width: 100%; max-height: 70vh; object-fit: contain; background: #090a0c; display: block; }
+    .lightbox-pie { padding: 14px 18px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .btn-cerrar { background: var(--accent); color: #111214; border: none; border-radius: 999px; padding: 8px 16px; font-weight: 800; cursor: pointer; }
   </style>
 </head>
 <body>
-  <header class="hero">
-    <div class
+  <div id="errorBanner"></div>
 
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="logo-box">
+        <img id="logoImg" src="logo.jpg" alt="Logo Ferretería Punto Amarillo">
+      </div>
+
+      <div class="badge-ubicacion">
+        Estado Zulia · Ciudad Ojeda · Av. Intercomunal con N, detrás de la cauchera 24hrs
+      </div>
+
+      <h1>Ferretería Punto Amarillo</h1>
+      <p class="subtitulo">
+        Herramientas, materiales de construcción y despachos confiables directo a tu obra o proyecto.
+      </p>
+
+      <div class="acciones-centro">
+        <a class="btn-cotizar" href="https://wa.me/584146824141?text=Hola%2C%20quiero%20cotizar%20materiales%20en%20Ferreter%C3%ADa%20Punto%20Amarillo" target="_blank" rel="noopener">
+          <svg class="svg-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.82 14.02c-.24.68-1.41 1.3-1.94 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.38-.15-.2-1.18-1.57-1.18-2.99s.74-2.12 1.01-2.41c.27-.29.58-.36.78-.36h.56c.18 0 .42-.07.66.5.24.57.82 2.01.89 2.16.07.15.12.32.02.52-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.35 1.46.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.2-.29.39-.24.66-.15.27.1 1.71.81 2 .95.29.15.49.22.56.34.07.12.07.7-.17 1.38z"/>
+          </svg>
+          Cotizar por WhatsApp
+        </a>
+
+        <a class="btn-red" href="https://www.instagram.com/ferreteria.yusef?cnvx=MXJjaTVtampiODd0bg==" target="_blank" rel="noopener">
+          <svg class="svg-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6zm9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25zM12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/>
+          </svg>
+          Instagram
+        </a>
+
+        <a class="btn-red" href="https://www.tiktok.com/@ferreteria.yusef?_r=1&_t=ZS-9CHiaPC1CU9" target="_blank" rel="noopener">
+          <svg class="svg-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64c.29 0 .58.04.86.12V9.91a6.33 6.33 0 0 0-.86-.06A6.34 6.34 0 0 0 3.15 16.2a6.34 6.34 0 0 0 10.86 4.48 6.3 6.3 0 0 0 1.86-4.49V8.76a8.26 8.26 0 0 0 4.84 1.55V6.87a4.85 4.85 0 0 1-1.12-.18z"/>
+          </svg>
+          TikTok
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="contenedor">
+    <section>
+      <div class="seccion-header">
+        <h2>Nuestra Ferretería y Despachos</h2>
+        <p>Toca cualquier foto para verla en grande y filtra lo que quieres revisar.</p>
+      </div>
+
+      <div class="galeria-tabs" id="galeriaTabs">
+        <button class="tab-btn activa" type="button" data-filtro="todos">Todos</button>
+        <button class="tab-btn" type="button" data-filtro="ferreteria">Ferretería</button>
+        <button class="tab-btn" type="button" data-filtro="despachos">Despachos realizados</button>
+      </div>
+
+      <div class="galeria-grid" id="galeriaGrid"></div>
+    </section>
+
+    <section style="margin-top: 34px;">
+      <div class="seccion-header">
+        <h2>Catálogo Interactivo</h2>
+        <p>Busca por nombre, filtra por categoría y cotiza directo al WhatsApp.</p>
+      </div>
+
+      <div class="controles-catalogo">
+        <input type="text" id="buscador" placeholder="Buscar cemento, cabilla, pintura, herramientas...">
+        <div class="categorias" id="categorias"></div>
+      </div>
+
+      <div class="grid-productos" id="catalogo"></div>
+    </section>
+
+    <section class="ubicacion-card">
+      <h3>Ubicación de la Ferretería</h3>
+      <p><strong>Estado Zulia, Ciudad Ojeda</strong> — Av. Intercomunal con N, detrás de la cauchera 24hrs.</p>
+      <a class="btn-mapa" href="https://www.google.com/maps/search/?api=1&query=Av.+Intercomunal+Ciudad+Ojeda+Zulia+Venezuela" target="_blank" rel="noopener">
+        Ver ubicación en Google Maps
+      </a>
+    </section>
+  </main>
+
+  <div class="lightbox" id="lightbox" onclick="cerrarLightbox(event)">
+    <div class="lightbox-contenido">
+      <img id="lightboxImg" src="" alt="">
+      <div class="lightbox-pie">
+        <span id="lightboxTexto" style="font-weight: 700;"></span>
+        <button class="btn-cerrar" type="button" onclick="cerrarLightbox()">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    window.addEventListener("error", (e) => {
+      if (e.target && e.target.tagName === "IMG") return;
+      const banner = document.getElementById("errorBanner");
+      banner.style.display = "block";
+      banner.textContent = "Revisa que el código de index.html esté completo: " + (e.message || "error de script");
+    });
+
+    function svgPlaceholder(titulo, subtitulo) {
+      const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='640' height='400' viewBox='0 0 640 400'>
+        <rect width='640' height='400' fill='#1e2430'/>
+        <rect x='24' y='24' width='592' height='352' rx='24' fill='none' stroke='#facc15' stroke-width='4' stroke-dasharray='12 10'/>
+        <text x='320' y='182' fill='#facc15' font-family='Arial,sans-serif' font-size='30' font-weight='bold' text-anchor='middle'>${titulo}</text>
+        <text x='320' y='226' fill='#e5e7eb' font-family='Arial,sans-serif' font-size='20' text-anchor='middle'>${subtitulo}</text>
+      </svg>`;
+      return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+    }
+
+    const logoImg = document.getElementById("logoImg");
+    logoImg.addEventListener("error", () => {
+      logoImg.src = svgPlaceholder("PUNTO AMARILLO", "Sube logo.jpg al repo");
+    }, { once: true });
+
+    const WHATSAPP_NUMERO = "584146824141";
+
+    const fotos = [
+      { src: "fachada.jpg", tipo: "ferreteria", etiqueta: "Ferretería", titulo: "Fachada Punto Amarillo", desc: "Atención directa y carga rápida en Ciudad Ojeda." },
+      { src: "despacho-cemento.jpg", tipo: "despachos", etiqueta: "Despacho Realizado", titulo: "Despacho de Cemento Catatumbo", desc: "Carga organizada lista para entrega en obra." },
+      { src: "camion-despacho.jpg", tipo: "despachos", etiqueta: "Despacho Realizado", titulo: "Unidad de Carga y Despacho", desc: "Transporte listo para llevar tus materiales." }
+    ];
+
+    const productos = [
+      { nombre: "Cemento gris (Saco)", categoria: "Construcción", precio: "Consultar precio" },
+      { nombre: "Arena y granzón", categoria: "Construcción", precio: "Consultar por viaje" },
+      { nombre: "Cabilla 3/8", categoria: "Construcción", precio: "Consultar precio" },
+      { nombre: "Pintura caucho galón", categoria: "Pinturas", precio: "Consultar precio" },
+      { nombre: "Brocha 3 pulgadas", categoria: "Pinturas", precio: "Consultar precio" },
+      { nombre: "Alicate de presión", categoria: "Herramientas", precio: "Consultar precio" },
+      { nombre: "Disco de corte 4 1/2", categoria: "Herramientas", precio: "Consultar precio" }
+    ];
+
+    let filtroGaleria = "todos";
+    const galeriaGrid = document.getElementById("galeriaGrid");
+    const galeriaTabs = document.getElementById("galeriaTabs");
+
+    function abrirLightbox(src, titulo) {
+      document.getElementById("lightboxImg").src = src;
+      document.getElementById("lightboxTexto").textContent = titulo;
+      document.getElementById("lightbox").classList.add("abierto");
+    }
+
+    function cerrarLightbox(event) {
+      if (!event || event.target.id === "lightbox" || event.target.classList.contains("btn-cerrar")) {
+        document.getElementById("lightbox").classList.remove("abierto");
+      }
+    }
+
+    function renderGaleria() {
+      const visibles = fotos.filter(f => filtroGaleria === "todos" || f.tipo === filtroGaleria);
+      galeriaGrid.innerHTML = "";
+      visibles.forEach(f => {
+        const card = document.createElement("article");
+        card.className = "foto-card";
+
+        const img = document.createElement("img");
+        img.src = f.src;
+        img.alt = f.titulo;
+        img.addEventListener("error", () => {
+          img.src = svgPlaceholder(f.etiqueta, "Sube " + f.src);
+        }, { once: true });
+        img.addEventListener("click", () => abrirLightbox(img.src, f.titulo));
+
+        const pie = document.createElement("div");
+        pie.className = "foto-pie";
+        pie.innerHTML = `
+          <div class="foto-tipo">${f.etiqueta}</div>
+          <div class="foto-titulo">${f.titulo}</div>
+          <div class="foto-desc">${f.desc}</div>
+        `;
+
+        card.appendChild(img);
+        card.appendChild(pie);
+        galeriaGrid.appendChild(card);
+      });
+    }
+
+    galeriaTabs.addEventListener("click", (e) => {
+      const btn = e.target.closest(".tab-btn");
+      if (!btn) return;
+      filtroGaleria = btn.dataset.filtro;
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("activa"));
+      btn.classList.add("activa");
+      renderGaleria();
+    });
+
+    let categoriaActual = "Todos";
+    const categoriasLista = ["Todos", ...new Set(productos.map(p => p.categoria))];
+    const contCat = document.getElementById("categorias");
+    const contProd = document.getElementById("catalogo");
+    const buscador = document.getElementById("buscador");
+
+    function renderCategorias() {
+      contCat.innerHTML = "";
+      categoriasLista.forEach(cat => {
+        const btn = document.createElement("button");
+        btn.className = "cat-btn" + (cat === categoriaActual ? " activa" : "");
+        btn.textContent = cat;
+        btn.type = "button";
+        btn.onclick = () => {
+          categoriaActual = cat;
+          renderCategorias();
+          renderProductos();
+        };
+        contCat.appendChild(btn);
+      });
+    }
+
+    function renderProductos() {
+      const texto = buscador.value.trim().toLowerCase();
+      const filtrados = productos.filter(p => {
+        const coincideCat = categoriaActual === "Todos" || p.categoria === categoriaActual;
+        const coincideTexto = p.nombre.toLowerCase().includes(texto) || p.categoria.toLowerCase().includes(texto);
+        return coincideCat && coincideTexto;
+      });
+
+      contProd.innerHTML = "";
+      if (filtrados.length === 0) {
+        contProd.innerHTML = "<p style='grid-column: 1 / -1; text-align: center; color: var(--muted);'>No se encontraron productos con ese filtro.</p>";
+        return;
+      }
+
+      filtrados.forEach(p => {
+        const mensaje = encodeURIComponent(`Hola, quiero cotizar: ${p.nombre}`);
+        const card = document.createElement("article");
+        card.className = "producto-card";
+        card.innerHTML = `
+          <div>
+            <span class="producto-cat">${p.categoria}</span>
+            <div class="producto-nombre">${p.nombre}</div>
+            <div class="producto-precio">${p.precio}</div>
+          </div>
+          <a class="btn-producto" href="https://wa.me/${WHATSAPP_NUMERO}?text=${mensaje}" target="_blank" rel="noopener">
+            Cotizar por WhatsApp
+          </a>
+        `;
+        contProd.appendChild(card);
+      });
+    }
+
+    buscador.addEventListener("input", renderProductos);
+    renderGaleria();
+    renderCategorias();
+    renderProductos();
+  </script>
+</body>
+</html>
